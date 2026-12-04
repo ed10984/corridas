@@ -1,0 +1,37 @@
+bundle:
+  name: corridas
+
+include:
+  - resources/*.yml
+
+experimental:
+  # Mantém os schemas como bronze/silver/gold mesmo com mode: development
+  skip_name_prefix_for_schema: true
+
+variables:
+  catalog:
+    description: Catálogo do Unity Catalog (precisa existir antes do deploy)
+    default: corridas_dev
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-3caa71a5-018e.cloud.databricks.com
+    variables:
+      catalog: corridas_dev
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-3caa71a5-018e.cloud.databricks.com
+      root_path: /Workspace/Users/09f3408c-e964-4d6b-a08b-d3a4e1a94f74/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: corridas
+    run_as:
+      service_principal_name: 09f3408c-e964-4d6b-a08b-d3a4e1a94f74
+    permissions:
+      - user_name: edmilsonterres@gmail.com
+        level: CAN_MANAGE
+      - service_principal_name: 09f3408c-e964-4d6b-a08b-d3a4e1a94f74
+        level: CAN_MANAGE

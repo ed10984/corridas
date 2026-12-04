@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(databricks bundle destroy:*)",
+      "Bash(git push --force:*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(databricks bundle deploy:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_destructive.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

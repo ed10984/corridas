@@ -1,0 +1,8 @@
+resources:
+  jobs:
+    medallion_job:
+      name: "corridas job"
+      tasks:
+        - task_key: pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.medallion.id}

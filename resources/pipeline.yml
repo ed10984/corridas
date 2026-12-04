@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    medallion:
+      name: "corridas pipeline"
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.bronze.name}
+      serverless: true
+      continuous: false
+      root_path: ../src/pipelines/corridas
+      libraries:
+        - glob:
+            include: ../src/pipelines/corridas/transformations/**
+      configuration:
+        bronze_schema: ${resources.schemas.bronze.name}
+        silver_schema: ${resources.schemas.silver.name}
+        gold_schema: ${resources.schemas.gold.name}

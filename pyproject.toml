@@ -1,0 +1,11 @@
+[project]
+name = "corridas"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "pyyaml"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = [".claude", ".databricks"]
