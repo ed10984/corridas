@@ -4,3 +4,4 @@ __pycache__/
 .env
 .databrickscfg
 .claude/settings.local.json
+.vscode/
